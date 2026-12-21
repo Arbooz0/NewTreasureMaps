@@ -44,7 +44,7 @@ public class PirateNameFunction extends LootItemConditionalFunction {
 
 
     public enum NameType {
-        NAME(16),
+        NAME(17),
         NICKNAME(18),
         PREFIX(15);
 
