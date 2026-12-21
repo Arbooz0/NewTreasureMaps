@@ -21,16 +21,14 @@ public class MixinPlayerModel {
     public void setupAnim(AvatarRenderState state, CallbackInfo ci) {
         ItemStack itemStack = state.getUseItemStackForArm(state.mainArm);
         if (itemStack.is(Items.TREASURE_MAP)) {
-            if ((Object) this instanceof PlayerModel model) {
-                MapRenderer.setupAnim(itemStack, model, state.mainArm);
-            }
+            PlayerModel model = (PlayerModel) (Object) this;
+            MapRenderer.setupAnim(itemStack, model, state.mainArm);
             return;
         }
         itemStack = state.getUseItemStackForArm(state.mainArm.getOpposite());
         if (itemStack.is(Items.TREASURE_MAP)) {
-            if ((Object) this instanceof PlayerModel model) {
-                MapRenderer.setupAnim(itemStack, model, state.mainArm.getOpposite());
-            }
+            PlayerModel model = (PlayerModel) (Object) this;
+            MapRenderer.setupAnim(itemStack, model, state.mainArm.getOpposite());
         }
     }
 
