@@ -20,17 +20,18 @@ public class MixinPlayerModel {
 
     @Inject(at = @At("TAIL"), method = "setupAnim")
     public void setupAnim(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
-        AbstractClientPlayer player = (AbstractClientPlayer) entity;
-        ItemStack itemStack = player.getMainHandItem();
-        if (itemStack.is(Items.TREASURE_MAP)) {
-            PlayerModel model = (PlayerModel) (Object) this;
-            MapRenderer.setupAnim(itemStack, model, player.getMainArm());
-            return;
-        }
-        itemStack = player.getOffhandItem();
-        if (itemStack.is(Items.TREASURE_MAP)) {
-            PlayerModel model = (PlayerModel) (Object) this;
-            MapRenderer.setupAnim(itemStack, model, player.getMainArm().getOpposite());
+        if (entity instanceof AbstractClientPlayer player) {
+            ItemStack itemStack = player.getMainHandItem();
+            if (itemStack.is(Items.TREASURE_MAP)) {
+                PlayerModel model = (PlayerModel) (Object) this;
+                MapRenderer.setupAnim(itemStack, model, player.getMainArm());
+                return;
+            }
+            itemStack = player.getOffhandItem();
+            if (itemStack.is(Items.TREASURE_MAP)) {
+                PlayerModel model = (PlayerModel) (Object) this;
+                MapRenderer.setupAnim(itemStack, model, player.getMainArm().getOpposite());
+            }
         }
     }
 
