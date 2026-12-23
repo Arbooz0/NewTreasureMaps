@@ -21,7 +21,7 @@ public class TreasureCondition implements LootItemCondition {
 
     @Override
     public boolean test(LootContext context) {
-        Vec3 lootPos = context.getOptionalParameter(LootContextParams.ORIGIN);
+        Vec3 lootPos = context.getOptional(LootContextParams.ORIGIN);
         if (lootPos == null) {
             Constants.LOG.error("Loot origin is NULL");
             return false;

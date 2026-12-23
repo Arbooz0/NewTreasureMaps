@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import kawun.new_treasure_maps.Constants;
 import kawun.new_treasure_maps.enums.MapType;
 import kawun.new_treasure_maps.maps.Maps;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -15,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector2i;
 
 import java.util.List;
+import java.util.Optional;
 
 
 public class TreasureMapFunction extends LootItemConditionalFunction {
@@ -29,7 +31,7 @@ public class TreasureMapFunction extends LootItemConditionalFunction {
     private final int lootLevel;
 
 
-    public TreasureMapFunction(List<LootItemCondition> conditions, int lootLevel) {
+    public TreasureMapFunction(Optional<Holder<LootItemCondition>> conditions, int lootLevel) {
         super(conditions);
         this.lootLevel = lootLevel;
     }
@@ -48,7 +50,7 @@ public class TreasureMapFunction extends LootItemConditionalFunction {
 
     @Override
     protected ItemStack run(ItemStack itemStack, LootContext context) {
-        Vec3 lootPos = context.getOptionalParameter(LootContextParams.ORIGIN);
+        Vec3 lootPos = context.getOptional(LootContextParams.ORIGIN);
         if (lootPos == null) {
             Constants.LOG.error("Loot origin is NULL");
             return itemStack;

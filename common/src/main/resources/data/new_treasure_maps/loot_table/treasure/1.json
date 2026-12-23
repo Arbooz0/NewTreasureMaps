@@ -44,16 +44,17 @@
     },
     {
       "rolls": {
-        "min": 3,
-        "max": 4
+      	"type": "minecraft:uniform",
+      	"min": 3,
+      	"max": 4
       },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:cobweb",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2
             }
           ]
@@ -66,19 +67,17 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:skeleton_skull",
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:pirate_name"
+              "type": "new_treasure_maps:pirate_name"
             }
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.5
-        }
-      ]
+      "condition": {
+      	"type": "minecraft:random_chance",
+      	"chance": 0.5
+      }
     },
     {
       "rolls": 1,
@@ -88,17 +87,15 @@
           "name": "new_treasure_maps:music_disc_pirate_cove"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
-        }
-      ]
+      "condition": {
+      	"type": "minecraft:random_chance",
+      	"chance": 0.1
+      }
     }
   ],
-  "functions": [
+  "modifier": [
     {
-      "function": "minecraft:enchant_with_levels",
+      "type": "minecraft:enchant_with_levels",
       "levels": 30
     }
   ],

@@ -8,12 +8,13 @@
           "type": "new_treasure_maps:tag",
           "name": "block1",
           "weight": 5,
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:set_count",
+              "type": "new_treasure_maps:set_count",
               "count": {
-                "min": 5,
-                "max": 20
+              	"type": "minecraft:uniform",
+              	"min": 5,
+              	"max": 20
               }
             }
           ]

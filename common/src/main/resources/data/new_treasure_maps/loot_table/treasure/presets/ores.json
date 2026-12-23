@@ -15,16 +15,17 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "minecraft:coal_ores",
+          "items": "#minecraft:coal_ores",
           "expand": true
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -48,16 +49,17 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "minecraft:iron_ores",
+          "items": "#minecraft:iron_ores",
           "expand": true
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 5,
-            "max": 10
+          	"type": "minecraft:uniform",
+          	"min": 5,
+          	"max": 10
           }
         }
       ]
@@ -81,16 +83,17 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "minecraft:copper_ores",
+          "items": "#minecraft:copper_ores",
           "expand": true
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 8,
-            "max": 15
+          	"type": "minecraft:uniform",
+          	"min": 8,
+          	"max": 15
           }
         }
       ]
@@ -105,16 +108,17 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "minecraft:emerald_ores",
+          "items": "#minecraft:emerald_ores",
           "expand": true
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 5,
-            "max": 10
+          	"type": "minecraft:uniform",
+          	"min": 5,
+          	"max": 10
           }
         }
       ]
@@ -129,16 +133,17 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "minecraft:diamond_ores",
+          "items": "#minecraft:diamond_ores",
           "expand": true
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 3,
-            "max": 5
+          	"type": "minecraft:uniform",
+          	"min": 3,
+          	"max": 5
           }
         }
       ]
@@ -149,9 +154,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_pickaxe",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": 50
             }
           ]
@@ -164,9 +169,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:diamond_pickaxe",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": 30
             }
           ]

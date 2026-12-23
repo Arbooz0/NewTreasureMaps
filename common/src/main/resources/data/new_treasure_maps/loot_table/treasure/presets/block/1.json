@@ -8,12 +8,13 @@
           "type": "new_treasure_maps:tag",
           "name": "block0",
           "weight": 20,
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:set_count",
+              "type": "new_treasure_maps:set_count",
               "count": {
-                "min": 10,
-                "max": 40
+              	"type": "minecraft:uniform",
+              	"min": 10,
+              	"max": 40
               }
             }
           ]
@@ -22,12 +23,13 @@
           "type": "new_treasure_maps:tag",
           "name": "block1",
           "weight": 6,
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:set_count",
+              "type": "new_treasure_maps:set_count",
               "count": {
-                "min": 5,
-                "max": 15
+              	"type": "minecraft:uniform",
+              	"min": 5,
+              	"max": 15
               }
             }
           ]

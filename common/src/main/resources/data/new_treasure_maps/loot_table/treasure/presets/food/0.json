@@ -8,12 +8,13 @@
           "type": "new_treasure_maps:tag",
           "name": "food0",
           "weight": 10,
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:set_count",
+              "type": "new_treasure_maps:set_count",
               "count": {
-                "min": 10,
-                "max": 50
+              	"type": "minecraft:uniform",
+              	"min": 10,
+              	"max": 50
               }
             }
           ]
@@ -22,12 +23,13 @@
           "type": "new_treasure_maps:tag",
           "name": "food1",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:set_count",
+              "type": "new_treasure_maps:set_count",
               "count": {
-                "min": 1,
-                "max": 5
+              	"type": "minecraft:uniform",
+              	"min": 1,
+              	"max": 5
               }
             }
           ]

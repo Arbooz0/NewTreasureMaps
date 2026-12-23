@@ -9,12 +9,13 @@
           "name": "minecraft:mycelium"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 32
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 32
           }
         }
       ]
@@ -28,12 +29,13 @@
           "weight": 3
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -47,12 +49,13 @@
           "weight": 3
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -66,12 +69,13 @@
           "weight": 3
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -85,12 +89,13 @@
           "weight": 3
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -104,12 +109,13 @@
           "weight": 3
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -122,28 +128,30 @@
           "name": "minecraft:mushroom_stew"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 2,
-            "max": 4
+          	"type": "minecraft:uniform",
+          	"min": 2,
+          	"max": 4
           }
         }
       ]
     },
     {
       "rolls": {
-        "min": 4,
-        "max": 6
+      	"type": "minecraft:uniform",
+      	"min": 4,
+      	"max": 6
       },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:suspicious_stew",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_stew_effect",
+              "type": "minecraft:set_stew_effect",
               "effects": [
                 {
                   "type": "minecraft:absorption",

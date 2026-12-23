@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "new_treasure_maps:treasure_map",
-          "functions": [
+          "modifier": [
             {
-              "function": "new_treasure_maps:treasure_map",
+              "type": "new_treasure_maps:treasure_map",
               "loot_level": 1
             }
           ]
@@ -18,16 +18,17 @@
     },
     {
       "rolls": {
-        "min": 4,
-        "max": 6
+      	"type": "minecraft:uniform",
+      	"min": 4,
+      	"max": 6
       },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:cobweb",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": 2
             }
           ]

@@ -23,12 +23,13 @@
           "name": "minecraft:golden_carrot"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 32
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 32
           },
           "add": true
         }
@@ -46,12 +47,13 @@
           "name": "minecraft:raw_gold_block"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 1,
-            "max": 2
+          	"type": "minecraft:uniform",
+          	"min": 1,
+          	"max": 2
           }
         }
       ]
@@ -62,12 +64,13 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_apple",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 4
+              	"type": "minecraft:uniform",
+              	"min": 1,
+              	"max": 4
               },
               "add": true
             }
@@ -111,9 +114,9 @@
           "name": "minecraft:golden_boots"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:enchant_with_levels",
+          "type": "minecraft:enchant_with_levels",
           "levels": 50
         }
       ]

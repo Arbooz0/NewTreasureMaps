@@ -2,10 +2,14 @@ package kawun.new_treasure_maps.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import kawun.new_treasure_maps.client.render.MapRenderer;
+import kawun.new_treasure_maps.client.utils.HandHelper;
 import kawun.new_treasure_maps.items.Items;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ItemInHandRenderer.class)
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class MixinItemInHandRenderer {
 
 
@@ -24,7 +28,8 @@ public class MixinItemInHandRenderer {
 
     @Inject(at = @At("HEAD"), method = "submitArmWithItem", cancellable = true)
     private void renderArmWithItem(
-          AbstractClientPlayer player,
+          PlayerRenderState playerState,
+          FirstPersonHandsAndItemsRenderState state,
           float frameInterp,
           float xRot,
           InteractionHand hand,
@@ -51,7 +56,9 @@ public class MixinItemInHandRenderer {
                 }
                 poseStack.translate(0, MapRenderer.hideTime * -0.5f, 0);
                 if (itemStack.is(Items.TREASURE_MAP)) {
+                    AbstractClientPlayer player = Minecraft.getInstance().player;
                     HumanoidArm arm = (hand == InteractionHand.MAIN_HAND) ? player.getMainArm() : player.getMainArm().getOpposite();
+                    HandHelper.renderState = playerState.avatarRenderState;
                     MapRenderer.renderClosedMap(itemStack, poseStack, arm, submitNodeCollector, lightCoords);
                     ci.cancel();
                 }
@@ -60,12 +67,14 @@ public class MixinItemInHandRenderer {
         }
 
         if (!itemStack.is(Items.TREASURE_MAP)) {
+            HandHelper.renderState = playerState.avatarRenderState;
             MapRenderer.setLastItem(hand, null);
             return;
         }
 
         poseStack.pushPose();
-        MapRenderer.render(player, hand, attack, itemStack, inverseArmHeight, poseStack, submitNodeCollector, lightCoords);
+        HandHelper.renderState = playerState.avatarRenderState;
+        MapRenderer.render(Minecraft.getInstance().player, hand, attack, itemStack, inverseArmHeight, poseStack, submitNodeCollector, lightCoords);
         poseStack.popPose();
 
         ci.cancel();

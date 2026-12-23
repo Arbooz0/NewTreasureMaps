@@ -2,6 +2,7 @@ package kawun.new_treasure_maps.loot;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunct
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.List;
+import java.util.Optional;
 
 public class PirateNameFunction extends LootItemConditionalFunction {
     public static final MapCodec<PirateNameFunction> CODEC = RecordCodecBuilder.mapCodec(
@@ -17,7 +19,7 @@ public class PirateNameFunction extends LootItemConditionalFunction {
     );
 
 
-    private PirateNameFunction(List<LootItemCondition> predicates) {
+    private PirateNameFunction(Optional<Holder<LootItemCondition>> predicates) {
         super(predicates);
     }
 

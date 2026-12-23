@@ -54,12 +54,10 @@
           "value": "new_treasure_maps:treasure/presets/banner"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.8
-        }
-      ]
+      "condition": {
+      	"type": "minecraft:random_chance",
+      	"chance": 0.8
+      }
     }
   ],
   "random_sequence": "new_treasure_maps:treasure/presets/random0"

@@ -14,19 +14,18 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.SingleEntryContainerBase;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-public class TagRandomEntry extends LootPoolSingletonContainer {
+public class TagRandomEntry extends SingleEntryContainerBase {
 
     public static final MapCodec<TagRandomEntry> CODEC = RecordCodecBuilder.mapCodec(
             i -> i.group(Codec.STRING.fieldOf("name").forGetter(e -> e.name))
-                    .and(singletonFields(i))
+                    .and(uniformFields(i))
                     .apply(i, TagRandomEntry::new)
     );
 
@@ -34,14 +33,14 @@ public class TagRandomEntry extends LootPoolSingletonContainer {
     private final String name;
 
 
-    public TagRandomEntry(String name, int weight, int quality, List<LootItemCondition> conditions, List<LootItemFunction> functions) {
+    public TagRandomEntry(String name, int weight, int quality, Optional<Holder<LootItemCondition>> conditions, Optional<Holder<LootItemFunction>> functions) {
         super(weight, quality, conditions, functions);
         this.name = name;
     }
 
 
     @Override
-    public MapCodec<? extends LootPoolSingletonContainer> codec() {
+    public MapCodec<? extends SingleEntryContainerBase> codec() {
         return CODEC;
     }
 

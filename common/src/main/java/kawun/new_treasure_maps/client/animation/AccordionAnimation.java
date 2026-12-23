@@ -52,7 +52,7 @@ public class AccordionAnimation extends Animation {
     @Override
     protected void animate(
     ) {
-        poseStack.mulPose(Axis.XP.rotationDegrees(time.part2 * 3));
+        poseStack.rotate(Axis.XP.rotationDegrees(time.part2 * 3));
 
         Vector3f pos1 = animateArmFirstPerson(arm.getOpposite()).getTranslation(new Vector3f());
 
@@ -61,7 +61,7 @@ public class AccordionAnimation extends Animation {
 
         float scale = 0.5f + time.part2 * 0.05f;
         poseStack.scale(scale, scale, scale);
-        poseStack.mulPose(Axis.XP.rotationDegrees(-8.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(-8.0F));
         poseStack.last().pose().setTranslation(pos1.add(pos2).mul(0.5f));
         poseStack.translate(0, time.part2 * 0.12f, 0);
         poseStack.last().pose().lerp(matrixArm, 1 - time.partTransition);
@@ -73,9 +73,9 @@ public class AccordionAnimation extends Animation {
 
         float invert = getInvert(arm);
         poseStack.translate(invert * time.part2 * 0.08f, -0.5f + (invert * 0.0001f) + (time.part2 * 0.08f), -0.2f - (time.part2 * 0.2f));
-        poseStack.mulPose(Axis.YP.rotationDegrees( 180));
-        poseStack.mulPose(Axis.XP.rotationDegrees( 90 - (time.part2 * 30)));
-        poseStack.mulPose(Axis.ZP.rotationDegrees( invert * (-28 + (time.part2 * 38))));
+        poseStack.rotate(Axis.YP.rotationDegrees( 180));
+        poseStack.rotate(Axis.XP.rotationDegrees( 90 - (time.part2 * 30)));
+        poseStack.rotate(Axis.ZP.rotationDegrees( invert * (-28 + (time.part2 * 38))));
         Matrix4f matrix = poseStack.last().pose();
 
         poseStack.popPose();

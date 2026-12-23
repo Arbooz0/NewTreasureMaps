@@ -19,12 +19,13 @@
           "name": "minecraft:sand"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 10,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 10,
+          	"max": 20
           }
         }
       ]
@@ -39,5 +40,5 @@
       ]
     }
   ],
-  "functions": []
+  "modifier": []
 }

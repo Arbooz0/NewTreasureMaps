@@ -7,9 +7,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:trident",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": 50
             }
           ]
@@ -22,9 +22,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:turtle_helmet",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_with_levels",
+              "type": "minecraft:enchant_with_levels",
               "levels": 50
             }
           ]
@@ -64,20 +64,22 @@
           "weight": 2
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 6,
-            "max": 10
+          	"type": "minecraft:uniform",
+          	"min": 6,
+          	"max": 10
           }
         }
       ]
     },
     {
       "rolls": {
-        "min": 2,
-        "max": 4
+      	"type": "minecraft:uniform",
+      	"min": 2,
+      	"max": 4
       },
       "entries": [
         {
@@ -121,12 +123,13 @@
           "name": "minecraft:tube_coral_fan"
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 5,
-            "max": 20
+          	"type": "minecraft:uniform",
+          	"min": 5,
+          	"max": 20
           }
         }
       ]

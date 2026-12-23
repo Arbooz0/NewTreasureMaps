@@ -68,13 +68,13 @@ public class ScrollAnimation extends Animation {
         float invert = getInvert(arm);
         float invertLeft = getInvert(this.arm);
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(10));
+        poseStack.rotate(Axis.XP.rotationDegrees(10));
         poseStack.translate(invert * 0.4f, -0.5f, -0.2f - (time.part2 * 0.15f));
-        poseStack.mulPose(Axis.YP.rotationDegrees( 90 * invertLeft));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-90 * invertLeft));
+        poseStack.rotate(Axis.YP.rotationDegrees( 90 * invertLeft));
+        poseStack.rotate(Axis.ZP.rotationDegrees(-90 * invertLeft));
         poseStack.translate((-0.25f - (0.1f * time.part2)) * invertLeft + (0.2f - (0.15f * time.part2)) * invert, 0, 0);
-        poseStack.mulPose(Axis.XP.rotationDegrees( -30 * invert * invertLeft));
-        poseStack.mulPose(Axis.ZP.rotationDegrees( invert * (-10 + (time.part2 * 30))));
+        poseStack.rotate(Axis.XP.rotationDegrees( -30 * invert * invertLeft));
+        poseStack.rotate(Axis.ZP.rotationDegrees( invert * (-10 + (time.part2 * 30))));
 
         Matrix4f matrix = poseStack.last().pose();
 
@@ -127,8 +127,8 @@ public class ScrollAnimation extends Animation {
             poseStack.scale(scale, scale, scale);
             float t = 1 - Math.min(time.part2 * 10, 1) / 2.0f;
             poseStack.last().pose().setTranslation(pos1.lerp(pos2, t));
-            poseStack.mulPose(Axis.XP.rotation(Math.min(getHeadRotationX(), 0.5f) - 1.5f + (float) (Math.PI * 0.5)));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+            poseStack.rotate(Axis.XP.rotation(Math.min(getHeadRotationX(), 0.5f) - 1.5f + (float) (Math.PI * 0.5)));
+            poseStack.rotate(Axis.ZP.rotationDegrees(180));
             poseStack.translate(0, 0, -0.2f);
 
             poseStack.last().pose().lerp(matrix, 1 - time.partTransition);

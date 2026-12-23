@@ -17,7 +17,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
@@ -43,6 +46,7 @@ import java.util.Optional;
 public abstract class BaseMapCreate {
 
     public static final int INVALID_HEIGHT = -999;
+    public static final TagKey<Block> REPLACEABLES = TagKey.create(Registries.BLOCK, Utils.identifier("replaceables"));
 
     public int mapId;
     public ServerLevel level;
@@ -114,7 +118,7 @@ public abstract class BaseMapCreate {
                             return false;
                         }
                     } else {
-                        if (!state.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES)) {
+                        if (!state.is(REPLACEABLES)) {
                             return false;
                         }
                     }
@@ -352,7 +356,7 @@ public abstract class BaseMapCreate {
 
 
     public void addStructure(BlockPos pos, String id) {
-        Optional<StructureTemplate> optional = level.getStructureManager().get(Utils.identifier(id));
+        Optional<StructureTemplate> optional = level.getStructureTemplateManager().get(Utils.identifier(id));
         if (optional.isEmpty()) {
             return;
         }
@@ -379,7 +383,7 @@ public abstract class BaseMapCreate {
                 pos.setZ(center.getZ() + z);
                 pos.setY(level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos) - 1);
                 BlockState blockState = level.getBlockState(pos);
-                if (blockState.is(BlockTags.OVERWORLD_CARVER_REPLACEABLES)) {
+                if (blockState.is(REPLACEABLES)) {
                     if (!isCheckOnly) {
                         if (blockState.is(Blocks.RED_SAND)) {
                             level.setBlock(pos, Blocks.SAND.defaultBlockState(), 2);

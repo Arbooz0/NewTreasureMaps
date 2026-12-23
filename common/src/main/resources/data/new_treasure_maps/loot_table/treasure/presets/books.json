@@ -3,16 +3,17 @@
   "pools": [
     {
       "rolls": {
-        "min": 10,
-        "max": 15
+      	"type": "minecraft:uniform",
+      	"min": 10,
+      	"max": 15
       },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:enchant_randomly"
+              "type": "minecraft:enchant_randomly"
             }
           ]
         }
@@ -32,12 +33,13 @@
           "weight": 2
         }
       ],
-      "functions": [
+      "modifier": [
         {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 5,
-            "max": 10
+          	"type": "minecraft:uniform",
+          	"min": 5,
+          	"max": 10
           }
         }
       ]
