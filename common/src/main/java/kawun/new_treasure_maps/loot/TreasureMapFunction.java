@@ -15,7 +15,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector2i;
 
-import java.util.List;
 import java.util.Optional;
 
 
