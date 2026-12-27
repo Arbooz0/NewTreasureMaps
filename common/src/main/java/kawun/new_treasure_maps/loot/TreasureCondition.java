@@ -21,7 +21,7 @@ public class TreasureCondition implements LootItemCondition {
 
     @Override
     public boolean test(LootContext context) {
-        if (!context.hasParameter(LootContextParams.THIS_ENTITY)) {
+        if (!context.hasParam(LootContextParams.THIS_ENTITY)) {
             return false;
         }
 
