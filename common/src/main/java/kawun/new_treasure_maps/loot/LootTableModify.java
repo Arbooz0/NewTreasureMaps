@@ -22,8 +22,8 @@ public class LootTableModify {
         return LootPool.lootPool()
                 .add(LootItem.lootTableItem(Items.TREASURE_MAP))
                 .apply(TreasureMapFunction.builder(0))
-                .when(TreasureCondition.build())
-                .when(LootItemRandomChanceCondition.randomChance(chance));
+                .when(LootItemRandomChanceCondition.randomChance(chance))
+                .when(TreasureCondition.build());
     }
 
 
